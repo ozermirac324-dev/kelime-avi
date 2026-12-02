@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klasik Metinler Kelime Avı</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+    header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.25rem, 3vw, 1.9rem); margin: 0; }
+    .stats { display: flex; gap: 10px; font-size: 1rem; font-weight: 600; }
+    .pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .game-wrap {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .game-wrap { grid-template-columns: 1fr; }
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+    }
+    .cell {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      font-size: clamp(1rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      background: #0f172a;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid #293548;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .cell.selected { background: #2563eb; border-color: #60a5fa; transform: scale(0.96); }
+    .cell.found { background: #16a34a; border-color: #4ade80; color: #fff; }
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel h2 { margin: 0; font-size: 1.1rem; }
+    .word-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .word-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .word-item.found {
+      background: rgba(22, 163, 74, 0.22);
+      text-decoration: line-through;
+      color: #86efac;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #2563eb; }
+    .msg { min-height: 24px; font-weight: 600; color: #fde047; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Klasik Metinler Kelime Avı</h1>
+    <div class="stats">
+      <div class="pill" id="scoreBox">Bulunan: 0 / 6</div>
+      <div class="pill" id="timerBox">Süre: 00:00</div>
+    </div>
+  </header>
+
+  <div class="game-wrap">
+    <div class="grid" id="grid"></div>
+    <aside class="panel">
+      <h2>Hedef Kelimeler</h2>
+      <ul class="word-list" id="wordList"></ul>
+      <div class="msg" id="msg"></div>
+      <button id="resetBtn">Yeni Oyun</button>
+    </aside>
+  </div>
+
+  <script>
+    const SIZE = 10;
+    const WORDS = ["GAZEL", "KASIDE", "MESNEVI", "DIVAN", "BEYIT", "NAAT"];
+    const LETTERS = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+    const DIRS = [
+      [0, 1], [1, 0], [1
